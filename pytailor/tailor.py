@@ -48,10 +48,6 @@ class Tailor(dict):
 
     def from_envar(self, name: str):
         """Set configuration from an environment variable."""
-        value = os.getenv(name)
-        if not value:
-            warn_msg = f"Environment variable '{name}' not found."
-            warnings.warn(warn_msg, RuntimeWarning)
-        else:
-            mod_value = str_to_py(value)
-            self.env_store[name] = mod_value
+        value = os.environ.get(name)
+        if value is not None:
+            self[name] = value
