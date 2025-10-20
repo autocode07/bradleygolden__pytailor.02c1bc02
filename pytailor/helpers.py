@@ -73,10 +73,4 @@ def dotenv_to_dict(path: str) -> Dict[str, Any]:
         lines = dotenvfile.readlines()
 
     rv: Dict[str, Any] = dict()
-    for line in lines:
-        if line.startswith("#"):
-            continue
-        name, value = line.strip().split("=", 1)
-        py_value = str_to_py(value)
-        rv[name] = py_value
     return rv
