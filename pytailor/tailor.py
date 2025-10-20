@@ -10,7 +10,6 @@ class Tailor(dict):
         self.env_store = dict()
 
     def __getitem__(self, key):
-        rv = None
         if key in self.env_store:
             # environment variables always take precedence
             try:
