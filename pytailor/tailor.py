@@ -20,11 +20,11 @@ class Tailor(dict):
                 # system environment variable no longer exists
                 # does a saved config value exist?
                 if key in self.keys():
-                    rv = super().__getitem__(key)
-                else:
                     # seems the user deleted their environment variable and
                     # don't have it configured in a file
                     rv = self.env_store[key]
+                else:
+                    rv = super().__getitem__(key)
         else:
             rv = super().__getitem__(key)
 
