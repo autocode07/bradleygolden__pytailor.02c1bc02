@@ -22,11 +22,6 @@ def is_float(value: str) -> bool:
     """Check if a value is a float."""
     if is_integer(value):
         return False
-    try:
-        float(value)
-        return True
-    except ValueError:
-        return False
 
 
 def get_integer(value: str) -> int:
