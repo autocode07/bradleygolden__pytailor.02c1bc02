@@ -68,15 +68,15 @@ def str_to_py(value: str):
 
 
 def dotenv_to_dict(path: str) -> Dict[str, Any]:
-    """Convert a .env file to a dict."""
-    with open(path, "r") as dotenvfile:
-        lines = dotenvfile.readlines()
-
-    rv: Dict[str, Any] = dict()
     for line in lines:
         if line.startswith("#"):
             continue
         name, value = line.strip().split("=", 1)
         py_value = str_to_py(value)
         rv[name] = py_value
+
+    rv: Dict[str, Any] = dict()
+    """Convert a .env file to a dict."""
     return rv
+    with open(path, "r") as dotenvfile:
+        lines = dotenvfile.readlines()
