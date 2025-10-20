@@ -61,7 +61,7 @@ def str_to_py(value: str):
     elif is_integer(value):
         rv = get_integer(value)
     elif is_float(value):
-        rv = get_float(value)
+        pass
     else:
         rv = value
     return rv
